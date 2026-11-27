@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual Persona: September Stories Archive</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              fitness: '#FF6B4A',   /* Tangerine Orange - Fitness & Sport */
+              social: '#8B5CF6',    /* Electric Purple - Social & Gatherings */
+              daily: '#EC4899',     /* Sunset Pink - Fitchecks & Daily Routine */
+              creator: '#06B6D4',   /* Neon Cyan - Content Promo & Work */
+              culture: '#10B981',   /* Emerald Green - Relatable, Friends, Musings */
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    
+    .circle-hover-effect {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .circle-hover-effect:hover {
+      transform: translateY(-4px) scale(1.08);
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.35));
+    }
+    
+    .striped-circle {
+      transition: all 0.3s ease;
+    }
+    
+    .active-filtered {
+      filter: brightness(1.2) drop-shadow(0 0 8px currentColor);
+    }
+    .dimmed-filtered {
+      opacity: 0.18;
+      filter: grayscale(80%);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-pink-500 selection:text-white transition-colors duration-300">
+
+  <!-- Background decorative glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-pink-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-pink-400 mb-3 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+          Hand-Drawn Sketch to Data Visualization
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+          Dual Persona Archive
+        </h1>
+        <p class="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+          Visualizing 199 September stories across <span class="text-pink-400 font-semibold">Main</span> (85) and <span class="text-purple-400 font-semibold">Spam</span> (114) accounts using layered categorical color circles.
+        </p>
+      </div>
+
+      <!-- Quick Stats KPI Cards -->
+      <div class="flex items-center gap-3 self-start md:self-auto flex-wrap">
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl px-4 py-3 shadow-lg">
+          <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Main Stories</div>
+          <div class="text-2xl font-black text-rose-400 flex items-baseline gap-1">
+            85 <span class="text-xs text-slate-500 font-normal">/ 19 days</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl px-4 py-3 shadow-lg">
+          <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Spam Stories</div>
+          <div class="text-2xl font-black text-purple-400 flex items-baseline gap-1">
+            114 <span class="text-xs text-slate-500 font-normal">/ 26 days</span>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl px-4 py-3 shadow-lg">
+          <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Total Output</div>
+          <div class="text-2xl font-black text-white flex items-baseline gap-1">
+            199 <span class="text-xs text-emerald-400 font-medium">stories</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="mt-6 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+            Category Encoding (Click to isolate layer):
+          </span>
+          <div class="flex flex-wrap items-center gap-2" id="legendContainer">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <!-- View Controls & Visual Modes -->
+        <div class="flex items-center gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800/80 flex-wrap">
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="viewStripesBtn" onclick="setSliceMode('stripes')" class="px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-width="2"/><line x1="5" y1="9" x2="19" y2="9" stroke-width="2"/><line x1="4" y1="15" x2="20" y2="15" stroke-width="2"/></svg>
+              Sketch Stripes
+            </button>
+            <button id="viewRadialBtn" onclick="setSliceMode('radial')" class="px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 3v9l6.5 4" stroke-width="2"/></svg>
+              Radial Wheel
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="layoutStackedBtn" onclick="setLayoutMode('stacked')" class="px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm">
+              Sketch Stacked
+            </button>
+            <button id="layoutSplitBtn" onclick="setLayoutMode('split')" class="px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white">
+              Side-by-Side
+            </button>
+          </div>
+
+          <button onclick="resetFilters()" class="text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-800/40 hover:bg-slate-800 border border-slate-700/50 transition">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="mt-8">
+      <div id="posterContainer" class="grid grid-cols-1 gap-8 transition-all duration-300">
+        
+        <!-- SECTION 1: MAIN ACCOUNT -->
+        <div class="relative bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+          <div class="absolute top-0 right-0 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800/80 gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/20 text-white font-black text-lg">
+                M
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white uppercase tracking-wider font-mono">MAIN ACCOUNT</h2>
+                  <span class="px-2 py-0.5 text-[11px] rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-medium">Curated Highlight</span>
+                </div>
+                <p class="text-xs text-slate-400">Total: 85 stories • Active: 19 days • Zero days: 11</p>
+              </div>
+            </div>
+
+            <!-- Main quick stats pill -->
+            <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Outings: 32</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Fitness: 17</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>Creator: 15</span>
+            </div>
+          </div>
+
+          <!-- Calendar Grid for MAIN -->
+          <div class="mt-8">
+            <div id="mainGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-10 gap-3 sm:gap-4 justify-items-center">
+              <!-- Dynamically populated circles -->
+            </div>
+          </div>
+        </div>
+
+        <div class="relative py-2 flex items-center justify-center">
+          <div class="absolute inset-0 flex items-center" aria-hidden="true">
+            <div class="w-full border-t border-dashed border-slate-800"></div>
+          </div>
+          <div class="relative flex items-center gap-3 bg-slate-950 px-5 py-2 rounded-full border border-slate-800 text-xs font-mono text-slate-400 shadow-xl">
+            <span class="text-pink-400 font-bold">VS</span>
+            <span>Public Highlights vs Unfiltered Backchannel</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-purple-400">+34% more stories on Spam</span>
+          </div>
+        </div>
+
+        <!-- SECTION 2: SPAM ACCOUNT -->
+        <div class="relative bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+          <div class="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800/80 gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-purple-500/20 text-white font-black text-lg">
+                S
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white uppercase tracking-wider font-mono">SPAM ACCOUNT</h2>
+                  <span class="px-2 py-0.5 text-[11px] rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">Unfiltered Stream</span>
+                </div>
+                <p class="text-xs text-slate-400">Total: 114 stories • Active: 26 days • Zero days: only 4</p>
+              </div>
+            </div>
+
+            <!-- Spam quick stats pill -->
+            <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>Daily Routine: 46</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Outings/Travel: 29</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Relatable/Friends: 27</span>
+            </div>
+          </div>
+
+          <!-- Calendar Grid for SPAM -->
+          <div class="mt-8">
+            <div id="spamGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-10 gap-3 sm:gap-4 justify-items-center">
+              <!-- Dynamically populated circles -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <section class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Persona Divergence Card -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 backdrop-blur-md">
+        <div class="w-8 h-8 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-sm mb-3">
+          01
+        </div>
+        <h3 class="text-base font-bold text-white mb-2">Curated vs Candid Bifurcation</h3>
+        <p class="text-xs leading-relaxed text-slate-400">
+          The <strong class="text-rose-400">Main Account</strong> emphasizes curated outings (37.6%), athletic training (20.0%), and work self-promotion (17.6%). Conversely, the <strong class="text-purple-400">Spam Account</strong> is dedicated to micro routine updates & fitchecks (40.4%) and relatable reposts/bday wishes (23.7%).
+        </p>
+      </div>
+
+      <!-- Silent vs Spike Days Card -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 backdrop-blur-md">
+        <div class="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm mb-3">
+          02
+        </div>
+        <h3 class="text-base font-bold text-white mb-2">Sync & Spillover Behavior</h3>
+        <p class="text-xs leading-relaxed text-slate-400">
+          On Days 6 & 10, both accounts went completely silent (digital detox days). On Day 24, Main had 0 stories while Spam had 5 routine posts. On Day 30, Main went dark while Spam exploded with 8 travel trip updates.
+        </p>
+      </div>
+
+      <!-- Athletic & Creator Sync Card -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 backdrop-blur-md">
+        <div class="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm mb-3">
+          03
+        </div>
+        <h3 class="text-base font-bold text-white mb-2">Peak Multi-Story Peaks</h3>
+        <p class="text-xs leading-relaxed text-slate-400">
+          Day 5 was the peak athletic & outing spike on Main (9 stories), while Day 7 (Garba Event) and Day 21 (Bday wishes & fitcheck) drove Spam's largest bursts (9 stories each). Day 12 featured high parallel outing posting on both (7 each).
+        </p>
+      </div>
+
+    </section>
+
+    <div id="inspectorModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+      <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative transform scale-95 transition-transform duration-200 max-h-[90vh] overflow-y-auto" id="inspectorContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 text-center text-xs text-slate-500 pb-8 border-t border-slate-900 pt-8">
+      September Stories Data Visualization • Built strictly following the hand-drawn horizontal stripe circle schema.
+    </footer>
+
+  </div>
+
+  <script>
+    // 5 Standardized Visual Categories matching the user sketch
+    const CATEGORIES = {
+      fitness: {
+        id: 'fitness',
+        name: 'Fitness & Sport',
+        color: '#FF6B4A', // Tangerine
+        badgeClass: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+        keywords: ['run', 'runclub', 'gym', 'cycling', 'hyrox']
+      },
+      social: {
+        id: 'social',
+        name: 'Social & Outings',
+        color: '#8B5CF6', // Purple
+        badgeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+        keywords: ['outing', 'food', 'tiramisu', 'garba', 'fest', 'trip']
+      },
+      daily: {
+        id: 'daily',
+        name: 'Daily & Aesthetic',
+        color: '#EC4899', // Pink
+        badgeClass: 'bg-pink-500/15 text-pink-400 border-pink-500/30',
+        keywords: ['fitcheck', 'routine', 'selfie', 'throwback', 'photo', 'recap']
+      },
+      creator: {
+        id: 'creator',
+        name: 'Creator & Work',
+        color: '#06B6D4', // Cyan
+        badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+        keywords: ['reel', 'post', 'work', 'form', 'poll', 'invite', 'transition']
+      },
+      culture: {
+        id: 'culture',
+        name: 'Culture & Thoughts',
+        color: '#10B981', // Emerald
+        badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        keywords: ['relatable', 'bday', 'reshare', 'awareness', 'thoughts', 'friend']
+      }
+    };
+
+    // Full 30 days dataset matching exactly every single line from PDF
+    const DATASET = [
+      {
+        day: 1,
+        main: [
+          { text: "run club post", cat: 'fitness' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "friend's reel reshare", cat: 'culture' }
+        ],
+        spam: [
+          { text: "outing", cat: 'social' },
+          { text: "routine update", cat: 'daily' },
+          { text: "food", cat: 'social' },
+          { text: "throwback memory", cat: 'daily' }
+        ]
+      },
+      {
+        day: 2,
+        main: [],
+        spam: [
+          { text: "tiramisu post", cat: 'social' },
+          { text: "tiramisu post", cat: 'social' }
+        ]
+      },
+      {
+        day: 3,
+        main: [
+          { text: "fitcheck", cat: 'daily' },
+          { text: "daily routine pic", cat: 'daily' },
+          { text: "env. post reshare", cat: 'culture' }
+        ],
+        spam: [
+          { text: "routine update", cat: 'daily' },
+          { text: "reshared a relatable post", cat: 'culture' },
+          { text: "fitcheck", cat: 'daily' },
+          { text: "outing (food)", cat: 'social' }
+        ]
+      },
+      {
+        day: 4,
+        main: [
+          { text: "friends's bday wish", cat: 'culture' }
+        ],
+        spam: [
+          { text: "reshared a relatable post", cat: 'culture' }
+        ]
+      },
+      {
+        day: 5,
+        main: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "runclub", cat: 'fitness' },
+          { text: "runclub", cat: 'fitness' },
+          { text: "my run", cat: 'fitness' },
+          { text: "my new post story", cat: 'creator' },
+          { text: "runclub", cat: 'fitness' }
+        ],
+        spam: [
+          { text: "fitcheck", cat: 'daily' },
+          { text: "outing (selfie)", cat: 'daily' },
+          { text: "my run", cat: 'fitness' },
+          { text: "outing (runclub)", cat: 'fitness' }
+        ]
+      },
+      {
+        day: 6,
+        main: [],
+        spam: []
+      },
+      {
+        day: 7,
+        main: [
+          { text: "outing (garba event)", cat: 'social' },
+          { text: "outing (garba event)", cat: 'social' },
+          { text: "outing (garba event)", cat: 'social' },
+          { text: "outing (garba event)", cat: 'social' },
+          { text: "outing (garba event)", cat: 'social' }
+        ],
+        spam: [
+          { text: "garba event outing", cat: 'social' },
+          { text: "garba event outing", cat: 'social' },
+          { text: "garba event outing", cat: 'social' },
+          { text: "garba event outing", cat: 'social' },
+          { text: "garba event outing", cat: 'social' },
+          { text: "garba event fitcheck", cat: 'daily' },
+          { text: "daily update 1", cat: 'daily' },
+          { text: "daily update 2", cat: 'daily' },
+          { text: "daily update 3", cat: 'daily' }
+        ]
+      },
+      {
+        day: 8,
+        main: [
+          { text: "my new post story", cat: 'creator' },
+          { text: "influencer event invite", cat: 'creator' },
+          { text: "daily routine pic (my selfie)", cat: 'daily' }
+        ],
+        spam: [
+          { text: "reshared a relatable post", cat: 'culture' },
+          { text: "birthday wish for friend", cat: 'culture' },
+          { text: "my selfie (routine update)", cat: 'daily' }
+        ]
+      },
+      {
+        day: 9,
+        main: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "friend's reel reshare", cat: 'culture' },
+          { text: "my new post story", cat: 'creator' },
+          { text: "my run", cat: 'fitness' }
+        ],
+        spam: [
+          { text: "reshared my main acc reel", cat: 'creator' },
+          { text: "my photo (daily routine)", cat: 'daily' },
+          { text: "my photo daily routine", cat: 'daily' },
+          { text: "food (daily routine)", cat: 'social' }
+        ]
+      },
+      {
+        day: 10,
+        main: [],
+        spam: []
+      },
+      {
+        day: 11,
+        main: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "daily routine pic", cat: 'daily' }
+        ],
+        spam: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "fitcheck", cat: 'daily' },
+          { text: "reshared a relatable post", cat: 'culture' }
+        ]
+      },
+      {
+        day: 12,
+        main: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "my new post story", cat: 'creator' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "cycling", cat: 'fitness' }
+        ],
+        spam: [
+          { text: "outing story 1", cat: 'social' },
+          { text: "outing story 2", cat: 'social' },
+          { text: "outing story 3", cat: 'social' },
+          { text: "outing story 4", cat: 'social' },
+          { text: "outing story 5", cat: 'social' },
+          { text: "transition reel", cat: 'creator' },
+          { text: "reshared a relatable reel", cat: 'culture' }
+        ]
+      },
+      {
+        day: 13,
+        main: [
+          { text: "outing (fitcheck)", cat: 'daily' },
+          { text: "outing (selfie, food)", cat: 'social' }
+        ],
+        spam: [
+          { text: "selfie (routine update)", cat: 'daily' },
+          { text: "work (routine update)", cat: 'creator' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "food (outing)", cat: 'social' },
+          { text: "outing selfie", cat: 'social' },
+          { text: "life update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 14,
+        main: [
+          { text: "college fest 1", cat: 'social' },
+          { text: "college fest 2", cat: 'social' },
+          { text: "college fest 3", cat: 'social' },
+          { text: "college fest 4", cat: 'social' }
+        ],
+        spam: [
+          { text: "college fest moment 1", cat: 'social' },
+          { text: "college fest moment 2", cat: 'social' },
+          { text: "college fest moment 3", cat: 'social' }
+        ]
+      },
+      {
+        day: 15,
+        main: [
+          { text: "fitcheck", cat: 'daily' },
+          { text: "my new post story", cat: 'creator' },
+          { text: "daily routine pic", cat: 'daily' }
+        ],
+        spam: [
+          { text: "fitcheck 1", cat: 'daily' },
+          { text: "fitcheck 2", cat: 'daily' },
+          { text: "fitcheck with friends", cat: 'daily' },
+          { text: "daily routine", cat: 'daily' },
+          { text: "pic with friends", cat: 'social' },
+          { text: "pic with friends 2", cat: 'social' },
+          { text: "reshared relatable post", cat: 'culture' }
+        ]
+      },
+      {
+        day: 16,
+        main: [
+          { text: "my run", cat: 'fitness' },
+          { text: "fitcheck", cat: 'daily' }
+        ],
+        spam: [
+          { text: "post run selfie", cat: 'daily' },
+          { text: "my run", cat: 'fitness' },
+          { text: "relatable post", cat: 'culture' },
+          { text: "daily update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 17,
+        main: [
+          { text: "routine update", cat: 'daily' },
+          { text: "gym pic", cat: 'fitness' },
+          { text: "shared my new work", cat: 'creator' },
+          { text: "my new post story", cat: 'creator' }
+        ],
+        spam: [
+          { text: "reshared my reel", cat: 'creator' },
+          { text: "relatable post", cat: 'culture' },
+          { text: "birthday wishes for friend 1", cat: 'culture' },
+          { text: "birthday wishes for friend 2", cat: 'culture' },
+          { text: "fitcheck", cat: 'daily' },
+          { text: "daily routine update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 18,
+        main: [
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "outing", cat: 'social' },
+          { text: "my new post story", cat: 'creator' }
+        ],
+        spam: [
+          { text: "outing", cat: 'social' },
+          { text: "outing (food)", cat: 'social' },
+          { text: "daily routine update 1", cat: 'daily' },
+          { text: "daily routine update 2", cat: 'daily' }
+        ]
+      },
+      {
+        day: 19,
+        main: [
+          { text: "my run", cat: 'fitness' },
+          { text: "shared my new work", cat: 'creator' },
+          { text: "reshared an AI post (public awareness)", cat: 'culture' },
+          { text: "my run", cat: 'fitness' }
+        ],
+        spam: [
+          { text: "1 random thought i had", cat: 'culture' }
+        ]
+      },
+      {
+        day: 20,
+        main: [
+          { text: "runclub", cat: 'fitness' },
+          { text: "runclub", cat: 'fitness' },
+          { text: "fitcheck", cat: 'daily' }
+        ],
+        spam: [
+          { text: "daily routine update 1", cat: 'daily' },
+          { text: "daily routine update 2", cat: 'daily' },
+          { text: "relatable post", cat: 'culture' },
+          { text: "selfie", cat: 'daily' },
+          { text: "throwback pics 1", cat: 'daily' },
+          { text: "throwback pics 2", cat: 'daily' },
+          { text: "selfie 2", cat: 'daily' }
+        ]
+      },
+      {
+        day: 21,
+        main: [
+          { text: "my new reel post", cat: 'creator' },
+          { text: "my new reel post", cat: 'creator' }
+        ],
+        spam: [
+          { text: "bday wishes for friend 1", cat: 'culture' },
+          { text: "bday wishes for friend 2", cat: 'culture' },
+          { text: "bday wishes for friend 3", cat: 'culture' },
+          { text: "bday wishes for friend 4", cat: 'culture' },
+          { text: "bday wishes for friend 5", cat: 'culture' },
+          { text: "fitcheck", cat: 'daily' },
+          { text: "relatable post", cat: 'culture' },
+          { text: "daily update 1", cat: 'daily' },
+          { text: "daily update 2", cat: 'daily' }
+        ]
+      },
+      {
+        day: 22,
+        main: [
+          { text: "gym story", cat: 'fitness' },
+          { text: "a poll for work", cat: 'creator' }
+        ],
+        spam: [
+          { text: "fitcheck", cat: 'daily' },
+          { text: "routine update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 23,
+        main: [
+          { text: "my new reel post", cat: 'creator' },
+          { text: "reshared my friend's new reel", cat: 'culture' }
+        ],
+        spam: [
+          { text: "daily routine update 1", cat: 'daily' },
+          { text: "daily routine update 2", cat: 'daily' }
+        ]
+      },
+      {
+        day: 24,
+        main: [],
+        spam: [
+          { text: "daily routine update 1", cat: 'daily' },
+          { text: "daily routine update 2", cat: 'daily' },
+          { text: "daily routine update 3", cat: 'daily' },
+          { text: "daily routine update 4", cat: 'daily' },
+          { text: "daily routine update 5", cat: 'daily' }
+        ]
+      },
+      {
+        day: 25,
+        main: [
+          { text: "my new reel post", cat: 'creator' }
+        ],
+        spam: [
+          { text: "daily routine update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 26,
+        main: [
+          { text: "daily routine update", cat: 'daily' },
+          { text: "daily routine update (sept recap)", cat: 'daily' },
+          { text: "shared a google form for work", cat: 'creator' }
+        ],
+        spam: [
+          { text: "daily routine 1", cat: 'daily' },
+          { text: "daily routine 2", cat: 'daily' },
+          { text: "relatable post", cat: 'culture' }
+        ]
+      },
+      {
+        day: 27,
+        main: [
+          { text: "hyrox event 1", cat: 'fitness' },
+          { text: "hyrox event 2", cat: 'fitness' },
+          { text: "hyrox event 3", cat: 'fitness' },
+          { text: "public awareness", cat: 'culture' },
+          { text: "my new reel post", cat: 'creator' }
+        ],
+        spam: [
+          { text: "daily routine update", cat: 'daily' },
+          { text: "relatable post", cat: 'culture' }
+        ]
+      },
+      {
+        day: 28,
+        main: [
+          { text: "public awareness post", cat: 'culture' },
+          { text: "reshared friend's new reel", cat: 'culture' }
+        ],
+        spam: [
+          { text: "daily routine update 1", cat: 'daily' },
+          { text: "daily routine update 2", cat: 'daily' },
+          { text: "daily routine update 3", cat: 'daily' },
+          { text: "selfie", cat: 'daily' },
+          { text: "fitcheck", cat: 'daily' }
+        ]
+      },
+      {
+        day: 29,
+        main: [
+          { text: "my controversial thoughts 1", cat: 'culture' },
+          { text: "my controversial thoughts 2", cat: 'culture' }
+        ],
+        spam: [
+          { text: "fitcheck", cat: 'daily' },
+          { text: "routine update", cat: 'daily' }
+        ]
+      },
+      {
+        day: 30,
+        main: [],
+        spam: [
+          { text: "trip update 1", cat: 'social' },
+          { text: "trip update 2", cat: 'social' },
+          { text: "trip update 3", cat: 'social' },
+          { text: "trip update 4", cat: 'social' },
+          { text: "trip update 5", cat: 'social' },
+          { text: "trip update 6", cat: 'social' },
+          { text: "trip update 7", cat: 'social' },
+          { text: "trip update 8", cat: 'social' }
+        ]
+      }
+    ];
+
+    let currentSliceMode = 'stripes'; // 'stripes' (sketch) or 'radial'
+    let currentLayoutMode = 'stacked'; // 'stacked' (sketch) or 'split'
+    let selectedCategoryFilter = null; // null or category key
+
+    // Calculate aggregate totals
+    function getTotals() {
+      let stats = {
+        mainTotal: 0,
+        spamTotal: 0,
+        categoryCounts: {
+          fitness: 0,
+          social: 0,
+          daily: 0,
+          creator: 0,
+          culture: 0
+        }
+      };
+
+      DATASET.forEach(d => {
+        stats.mainTotal += d.main.length;
+        stats.spamTotal += d.spam.length;
+
+        d.main.forEach(item => { stats.categoryCounts[item.cat] = (stats.categoryCounts[item.cat] || 0) + 1; });
+        d.spam.forEach(item => { stats.categoryCounts[item.cat] = (stats.categoryCounts[item.cat] || 0) + 1; });
+      });
+
+      return stats;
+    }
+
+    function renderLegend() {
+      const container = document.getElementById('legendContainer');
+      const stats = getTotals();
+      const totalStories = stats.mainTotal + stats.spamTotal;
+
+      container.innerHTML = Object.values(CATEGORIES).map(cat => {
+        const count = stats.categoryCounts[cat.id] || 0;
+        const pct = Math.round((count / totalStories) * 100);
+        const isSelected = selectedCategoryFilter === cat.id;
+
+        return `
+          <button 
+            onclick="toggleCategoryFilter('${cat.id}')"
+            class="px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition-all ${
+              isSelected 
+                ? 'bg-white text-slate-900 border-white shadow-lg ring-2 ring-white/20 scale-105' 
+                : 'bg-slate-950/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-800'
+            }"
+          >
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${cat.color};"></span>
+            <span>${cat.name}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${isSelected ? 'bg-slate-200 text-slate-900 font-bold' : 'bg-slate-900 text-slate-400 font-mono'}">
+              ${count} (${pct}%)
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Filter toggling
+    function toggleCategoryFilter(catId) {
+      if (selectedCategoryFilter === catId) {
+        selectedCategoryFilter = null;
+      } else {
+        selectedCategoryFilter = catId;
+      }
+      renderLegend();
+      renderAllGrids();
+    }
+
+    function resetFilters() {
+      selectedCategoryFilter = null;
+      renderLegend();
+      renderAllGrids();
+    }
+
+    // View toggles
+    function setSliceMode(mode) {
+      currentSliceMode = mode;
+      document.getElementById('viewStripesBtn').className = mode === 'stripes' 
+        ? 'px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5';
+      document.getElementById('viewRadialBtn').className = mode === 'radial' 
+        ? 'px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5';
+      renderAllGrids();
+    }
+
+    function setLayoutMode(mode) {
+      currentLayoutMode = mode;
+      const poster = document.getElementById('posterContainer');
+      if (mode === 'split') {
+        poster.className = 'grid grid-cols-1 lg:grid-cols-2 gap-8 transition-all duration-300';
+        document.getElementById('layoutSplitBtn').className = 'px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm';
+        document.getElementById('layoutStackedBtn').className = 'px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white';
+      } else {
+        poster.className = 'grid grid-cols-1 gap-8 transition-all duration-300';
+        document.getElementById('layoutStackedBtn').className = 'px-3 py-1.5 rounded-lg font-medium transition-all bg-slate-800 text-white shadow-sm';
+        document.getElementById('layoutSplitBtn').className = 'px-3 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-white';
+      }
+    }
+
+    function createDateCircleSVG(dayData, accountType, size = 64) {
+      const stories = dayData[accountType];
+      const count = stories.length;
+      const radius = (size / 2) - 4;
+      const center = size / 2;
+      const clipId = `clip-${accountType}-${dayData.day}`;
+
+      // Check if day matches active filter
+      const containsFilteredCategory = selectedCategoryFilter 
+        ? stories.some(s => s.cat === selectedCategoryFilter)
+        : true;
+
+      const isDimmed = selectedCategoryFilter && !containsFilteredCategory;
+      const isHighlighted = selectedCategoryFilter && containsFilteredCategory && count > 0;
+
+      // Group stories by category preserving order
+      const catCountMap = {};
+      stories.forEach(s => {
+        catCountMap[s.cat] = (catCountMap[s.cat] || 0) + 1;
+      });
+
+      // Distinct categories present
+      const distinctCats = Object.keys(catCountMap);
+
+      // ZERO STORIES (Digital Detox / Rest Day)
+      if (count === 0) {
+        return `
+          <div class="relative group cursor-pointer" onclick="openDayInspector(${dayData.day})">
+            <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="circle-hover-effect ${isDimmed ? 'opacity-20' : 'opacity-60'}">
+              <circle 
+                cx="${center}" 
+                cy="${center}" 
+                r="${radius}" 
+                fill="#0f172a" 
+                stroke="#334155" 
+                stroke-width="1.5" 
+                stroke-dasharray="3 3"
+              />
+              <text 
+                x="${center}" 
+                y="${center + 4}" 
+                text-anchor="middle" 
+                font-family="monospace" 
+                font-size="11" 
+                fill="#64748b"
+                font-weight="500"
+              >0</text>
+            </svg>
+            <div class="text-center mt-1">
+              <span class="text-[10px] font-mono text-slate-500 font-semibold block">SEP ${dayData.day}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Generate visual slices inside SVG
+      let slicesSvg = '';
+
+      if (currentSliceMode === 'stripes') {
+        // Slices span top-to-bottom like the hand-drawn sketch!
+        const totalHeight = radius * 2;
+        const startY = center - radius;
+        let accumulatedY = startY;
+
+        slicesSvg = distinctCats.map(catKey => {
+          const catCount = catCountMap[catKey];
+          const sliceHeight = (catCount / count) * totalHeight;
+          const y = accumulatedY;
+          accumulatedY += sliceHeight;
+          const color = CATEGORIES[catKey]?.color || '#94a3b8';
+
+          const isSliceSelected = selectedCategoryFilter === catKey;
+          const sliceOpacity = (!selectedCategoryFilter || isSliceSelected) ? 1 : 0.2;
+
+          return `
+            <rect 
+              x="${center - radius}" 
+              y="${y}" 
+              width="${radius * 2}" 
+              height="${sliceHeight}" 
+              fill="${color}" 
+              fill-opacity="${sliceOpacity}"
+              stroke="#0f172a" 
+              stroke-width="0.75"
+            />
+          `;
+        }).join('');
+
+      } else {
+        // RADIAL DONUT / PIE WHEEL
+        let currentAngle = -90; // Start at top
+        slicesSvg = distinctCats.map(catKey => {
+          const catCount = catCountMap[catKey];
+          const angleSpan = (catCount / count) * 360;
+          const startAngle = currentAngle;
+          const endAngle = currentAngle + angleSpan;
+          currentAngle = endAngle;
+
+          // Convert polar to cartesian
+          const toRad = deg => (deg * Math.PI) / 180;
+          const x1 = center + radius * Math.cos(toRad(startAngle));
+          const y1 = center + radius * Math.sin(toRad(startAngle));
+          const x2 = center + radius * Math.cos(toRad(endAngle));
+          const y2 = center + radius * Math.sin(toRad(endAngle));
+          const largeArc = angleSpan > 180 ? 1 : 0;
+
+          const color = CATEGORIES[catKey]?.color || '#94a3b8';
+          const isSliceSelected = selectedCategoryFilter === catKey;
+          const sliceOpacity = (!selectedCategoryFilter || isSliceSelected) ? 1 : 0.2;
+
+          // Special case for full single category circle
+          if (distinctCats.length === 1) {
+            return `<circle cx="${center}" cy="${center}" r="${radius}" fill="${color}" fill-opacity="${sliceOpacity}" />`;
+          }
+
+          const pathData = `M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+          return `<path d="${pathData}" fill="${color}" fill-opacity="${sliceOpacity}" stroke="#0f172a" stroke-width="0.75" />`;
+        }).join('');
+      }
+
+      return `
+        <div class="relative group cursor-pointer select-none" onclick="openDayInspector(${dayData.day})">
+          <div class="circle-hover-effect transition-all duration-200 ${isDimmed ? 'dimmed-filtered' : ''} ${isHighlighted ? 'scale-110 drop-shadow-[0_0_12px_rgba(236,72,153,0.5)]' : ''}">
+            <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="overflow-visible">
+              <defs>
+                <clipPath id="${clipId}">
+                  <circle cx="${center}" cy="${center}" r="${radius}" />
+                </clipPath>
+              </defs>
+
+              <!-- Base background disk -->
+              <circle cx="${center}" cy="${center}" r="${radius}" fill="#1e293b" />
+
+              <!-- Clipped Stripes or Radial Slices -->
+              <g clip-path="url(#${clipId})">
+                ${slicesSvg}
+              </g>
+
+              <!-- Crisp Outer Border Ring -->
+              <circle 
+                cx="${center}" 
+                cy="${center}" 
+                r="${radius}" 
+                fill="none" 
+                stroke="rgba(255, 255, 255, 0.28)" 
+                stroke-width="1.5" 
+              />
+
+              <!-- Center pill overlay for story count on larger days -->
+              <circle 
+                cx="${center}" 
+                cy="${center}" 
+                r="10" 
+                fill="rgba(15, 23, 42, 0.85)" 
+                stroke="rgba(255, 255, 255, 0.25)"
+                stroke-width="1"
+              />
+              <text 
+                x="${center}" 
+                y="${center + 3.5}" 
+                text-anchor="middle" 
+                font-family="monospace" 
+                font-size="10" 
+                fill="#ffffff" 
+                font-weight="700"
+              >${count}</text>
+            </svg>
+          </div>
+
+          <!-- Day label underneath -->
+          <div class="text-center mt-1">
+            <span class="text-[10px] font-mono font-medium ${count > 0 ? 'text-slate-300' : 'text-slate-500'} block">
+              SEP ${dayData.day}
+            </span>
+          </div>
+
+          <!-- Quick hover tooltip -->
+          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center pointer-events-none z-30 min-w-[130px]">
+            <div class="bg-slate-900 text-white text-[11px] rounded-xl px-2.5 py-1.5 shadow-2xl border border-slate-700 whitespace-nowrap text-center">
+              <div class="font-bold text-pink-400">Day ${dayData.day} • ${count} ${count === 1 ? 'story' : 'stories'}</div>
+              <div class="text-[10px] text-slate-300 mt-0.5">Click for full breakdown</div>
+            </div>
+            <div class="w-2 h-2 bg-slate-900 border-r border-b border-slate-700 transform rotate-45 -mt-1"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllGrids() {
+      const mainContainer = document.getElementById('mainGrid');
+      const spamContainer = document.getElementById('spamGrid');
+
+      mainContainer.innerHTML = DATASET.map(day => createDateCircleSVG(day, 'main', 62)).join('');
+      spamContainer.innerHTML = DATASET.map(day => createDateCircleSVG(day, 'spam', 62)).join('');
+    }
+
+    function openDayInspector(dayNum) {
+      const dayData = DATASET.find(d => d.day === dayNum);
+      if (!dayData) return;
+
+      const modal = document.getElementById('inspectorModal');
+      const content = document.getElementById('inspectorContent');
+
+      // Date calculations (September 2024 started on Sunday)
+      const dayOfWeekNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      // Day 1 was Sunday: index = (dayNum - 1) % 7
+      const dayOfWeek = dayOfWeekNames[(dayNum - 1) % 7];
+
+      const renderStoryList = (items, label, colorClass) => {
+        if (!items || items.length === 0) {
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 text-center text-xs text-slate-500 italic">
+              No stories posted (Digital rest day)
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-2">
+            ${items.map((item, idx) => {
+              const catObj = CATEGORIES[item.cat] || CATEGORIES.daily;
+              return `
+                <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between gap-3 text-xs hover:border-slate-700 transition">
+                  <div class="flex items-center gap-2.5 truncate">
+                    <span class="w-2 h-2 rounded-full flex-shrink-0" style="background-color: ${catObj.color};"></span>
+                    <span class="text-slate-200 capitalize truncate font-medium">${item.text}</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${catObj.badgeClass} flex-shrink-0">
+                    ${catObj.name}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      };
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between pb-4 border-b border-slate-800">
+          <div>
+            <div class="text-xs font-mono font-semibold text-pink-400 uppercase tracking-wider">Story Archive Inspector</div>
+            <h3 class="text-2xl font-black text-white mt-0.5">September ${dayData.day}, 2024</h3>
+            <p class="text-xs text-slate-400">${dayOfWeek} • Total ${dayData.main.length + dayData.spam.length} stories across both accounts</p>
+          </div>
+          <button onclick="closeDayInspector()" class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Main Account Stories -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span> Main Account
+              </span>
+              <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                ${dayData.main.length} stories
+              </span>
+            </div>
+            ${renderStoryList(dayData.main, 'Main', 'rose')}
+          </div>
+
+          <!-- Spam Account Stories -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-purple-500"></span> Spam Account
+              </span>
+              <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                ${dayData.spam.length} stories
+              </span>
+            </div>
+            ${renderStoryList(dayData.spam, 'Spam', 'purple')}
+          </div>
+        </div>
+
+        <!-- Comparative Day Note -->
+        <div class="mt-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-400 flex items-center gap-3">
+          <div class="text-base">💡</div>
+          <div>
+            ${
+              dayData.main.length === 0 && dayData.spam.length === 0 
+                ? 'Zero stories on both accounts. Complete digital silence day.'
+                : dayData.main.length === 0 
+                  ? `Main stayed silent, while Spam posted ${dayData.spam.length} unfiltered updates.`
+                  : dayData.spam.length === 0
+                    ? `Spam stayed silent, while Main broadcasted ${dayData.main.length} curated highlights.`
+                    : `Active parallel posting day: ${dayData.main.length} curated stories on Main vs ${dayData.spam.length} intimate stories on Spam.`
+            }
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      content.classList.remove('scale-95');
+    }
+
+    function closeDayInspector() {
+      const modal = document.getElementById('inspectorModal');
+      const content = document.getElementById('inspectorContent');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      content.classList.add('scale-95');
+    }
+
+    // Close on background backdrop click
+    document.getElementById('inspectorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'inspectorModal') closeDayInspector();
+    });
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDayInspector();
+    });
+
+    window.onload = function() {
+      renderLegend();
+      renderAllGrids();
+    };
+  </script>
+</body>
+</html>
